@@ -1,0 +1,10 @@
+.DS_Store
+.env*
+*.pem
+*.key
+.claude/
+# Documentos internos: el repositorio será público
+propuesta/
+
+# Copia de GitHub Desktop creada por el usuario
+Github/

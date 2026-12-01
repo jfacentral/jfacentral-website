@@ -1,0 +1,4 @@
+Contact: mailto:jfacentral@gmail.com
+Expires: 2027-11-30T00:00:00Z
+Preferred-Languages: es, en
+Canonical: https://www.jesucristofuentedeamor.com/.well-known/security.txt
