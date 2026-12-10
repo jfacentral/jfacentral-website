@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es-DO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Boleta de votación · Diáconos y Diaconisas 2027</title>
+<style>
+  :root { --azul:#0f4c8a; --hondo:#08294d; --linea:#c9d6e3; --suave:#4a6079; --papel:#f5f8fb; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--papel); color:#10202f; font-family: Georgia, "Times New Roman", serif; }
+  .hoja { width:8.5in; min-height:11in; margin:24px auto; padding:.45in .5in; background:#fff; box-shadow:0 2px 12px rgba(0,0,0,.12); }
+  header { display:flex; align-items:center; gap:14px; border-bottom:3px double var(--azul); padding-bottom:10px; }
+  header svg { width:58px; height:58px; flex:none; }
+  header .t { flex:1; text-align:center; }
+  header .iglesia { font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--suave); }
+  header h1 { margin:2px 0 0; font-size:23px; color:var(--hondo); }
+  header .anio { font-size:15px; color:var(--azul); font-weight:bold; }
+  .instr { margin:10px 0 14px; padding:7px 12px; border:1.5px solid var(--azul); border-radius:6px; font-size:13px; text-align:center; }
+  .instr b { color:var(--azul); }
+  .columnas { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  h2 { margin:0 0 2px; font-size:17px; color:#fff; background:var(--azul); padding:5px 10px; border-radius:4px; }
+  .regla { font-size:12px; color:var(--suave); margin:3px 0 8px; font-style:italic; }
+  h3 { margin:14px 0 6px; font-size:13.5px; color:var(--hondo); border-bottom:1px solid var(--linea); padding-bottom:3px; }
+  h3 small { font-weight:normal; color:var(--suave); font-style:italic; }
+  ol { list-style:none; margin:0; padding:0; }
+  li { display:flex; align-items:center; gap:10px; padding:5px 4px; border-bottom:1px dotted var(--linea); }
+  .num { width:16px; font-weight:bold; color:var(--suave); font-size:13px; }
+  .foto { width:.78in; height:.95in; flex:none; border:1.5px dashed #8aa3bb; border-radius:4px; display:flex; align-items:center; justify-content:center;
+          font:10px/1.2 Arial, sans-serif; color:#8aa3bb; text-align:center; overflow:hidden; cursor:pointer; position:relative; background:#fafcfe; }
+  .foto img { width:100%; height:100%; object-fit:cover; }
+  .foto.tiene { border-style:solid; border-color:var(--linea); }
+  .foto input { display:none; }
+  .nombre { flex:1; font-size:14.5px; }
+  .casilla { width:30px; height:30px; flex:none; border:2px solid var(--hondo); border-radius:3px; display:flex; align-items:center; justify-content:center;
+             font:bold 24px Arial, sans-serif; color:var(--hondo); cursor:pointer; user-select:none; }
+  .casilla[aria-checked="true"]::after { content:"X"; }
+  .designado .nombre::after { content:"Designado(a) por el consejo"; display:block; font-size:10.5px; color:var(--suave); font-style:italic; }
+  .contador { font:12px Arial, sans-serif; color:var(--suave); text-align:right; margin-top:6px; }
+  .contador.lleno { color:var(--azul); font-weight:bold; }
+  footer { margin-top:20px; font-size:11px; color:var(--suave); text-align:center; border-top:1px solid var(--linea); padding-top:8px; }
+  .barra { width:8.5in; margin:16px auto 0; display:flex; gap:10px; justify-content:flex-end; font-family:Arial, sans-serif; }
+  .barra button { padding:8px 14px; border-radius:5px; border:1px solid var(--azul); background:#fff; color:var(--azul); cursor:pointer; font-size:14px; }
+  .barra button.prim { background:var(--azul); color:#fff; }
+  .barra p { margin:0 auto 0 0; font-size:12.5px; color:var(--suave); align-self:center; }
+  @page { size: letter; margin: 0; }
+  @media print {
+    body { background:#fff; }
+    .barra, .contador { display:none; }
+    .hoja { margin:0; box-shadow:none; min-height:0; height:11in; overflow:hidden; padding:.4in .5in; }
+    .foto { height:.8in; width:.66in; }
+    li { padding:3px 4px; }
+    h3 { margin:9px 0 4px; }
+    .instr { margin:8px 0 10px; }
+    footer { margin-top:10px; }
+    .foto:not(.tiene) { border-color:#b9c7d4; }
+    .foto:not(.tiene) span { visibility:hidden; }
+    h2 { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="barra">
+  <p>Haga clic en cada recuadro “Foto” para cargar la imagen del candidato. Las fotos no se suben a internet.</p>
+  <button type="button" id="limpiar">Limpiar marcas</button>
+  <button type="button" class="prim" id="imprimir">Imprimir boleta</button>
+</div>
+
+<div class="hoja">
+  <header>
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="31" fill="#0f4c8a"/>
+      <g fill="none" stroke="#9fd0f5" stroke-width="1.6"><circle cx="32" cy="32" r="24"/><ellipse cx="32" cy="32" rx="11" ry="24"/><path d="M9 24h46M9 40h46"/></g>
+      <path d="M29 9h6v13h12v6H35v12h-6V28H17v-6h12z" fill="#fff"/>
+      <path d="M12 40c7-4 14-3 20 2 6-5 13-6 20-2v10c-7-3-14-2-20 3-6-5-13-6-20-3z" fill="#fff" stroke="#0f4c8a" stroke-width="1.5"/>
+    </svg>
+    <div class="t">
+      <div class="iglesia">Iglesia Jesucristo Fuente de Amor Central</div>
+      <h1>Boleta de Votación · Diáconos y Diaconisas</h1>
+      <div class="anio">Período 2027</div>
+    </div>
+    <div style="width:58px"></div>
+  </header>
+
+  <div class="instr">Marque con una <b>X</b> la casilla de <b>3 (tres)</b> candidatos en cada categoría.
+    Una boleta con más de 3 marcas en una categoría anula el voto de esa categoría.</div>
+
+  <div class="columnas">
+    <section data-max="3">
+      <h2>Diáconos</h2>
+      <p class="regla">Elegir 3 candidatos marcando con una X.</p>
+      <h3>Candidatos a Diáconos</h3>
+      <ol>
+        <li><span class="num">1</span><label class="foto"><span>Foto</span><input type="file" accept="image/*"></label><span class="nombre">Pedro Nova</span><span class="casilla" role="checkbox" aria-checked="false" tabindex="0" aria-label="Votar por Pedro Nova"></span></li>
+        <li><span class="num">2</span><label class="foto"><span>Foto</span><input type="file" accept="image/*"></label><span class="nombre">Reyes Campo</span><span class="casilla" role="checkbox" aria-checked="false" tabindex="0" aria-label="Votar por Reyes Campo"></span></li>
+        <li><span class="num">3</span><label class="foto"><span>Foto</span><input type="file" accept="image/*"></label><span class="nombre">Mateo Inoa</span><span class="casilla" role="checkbox" aria-checked="false" tabindex="0" aria-label="Votar por Mateo Inoa"></span></li>
+        <li><span class="num">4</span><label class="foto"><span>Foto</span><input type="file" accept="image/*"></label><span class="nombre">Miguel Alejandro</span><span class="casilla" role="checkbox" aria-checked="false" tabindex="0" aria-label="Votar por Miguel Alejandro"></span></li>
+        <li><span class="num">5</span><label class="foto"><span>Foto</span><input type="file" accept="image/*"></label><span class="nombre">Arsenio Ureña</span><span class="casilla" role="checkbox" aria-checked="false" tabindex="0" aria-label="Votar por Arsenio Ureña"></span></li>
+      </ol>
+      <h3>Diáconos designados por el consejo <small>(no se votan)</small></h3>
+      <ol>
+        <li class="designado"><span class="num">1</span><label class="foto"><span>Foto</span><input type="file" accept="image/*"></label><span class="nombre">Francisco Camilo Javier</span></li>
+        <li class="designado"><span class="num">2</span><label class="foto"><span>Foto</span><input type="file" accept="image/*"></label><span class="nombre">Isaac Santos Cruz</span></li>
+        <li class="designado"><span class="num">3</span><label class="foto"><span>Foto</span><input type="file" accept="image/*"></label><span class="nombre">Abel Morla</span></li>
+      </ol>
+      <div class="contador">0 de 3 seleccionados</div>
+    </section>
+
+    <section data-max="3">
+      <h2>Diaconisas</h2>
+      <p class="regla">Elegir 3 candidatas marcando con una X.</p>
+      <h3>Candidatas a Diaconisas</h3>
+      <ol>
+        <li><span class="num">1</span><label class="foto"><span>Foto</span><input type="file" accept="image/*"></label><span class="nombre">Verónica Hernández</span><span class="casilla" role="checkbox" aria-checked="false" tabindex="0" aria-label="Votar por Verónica Hernández"></span></li>
+        <li><span class="num">2</span><label class="foto"><span>Foto</span><input type="file" accept="image/*"></label><span class="nombre">Ruth Vásquez</span><span class="casilla" role="checkbox" aria-checked="false" tabindex="0" aria-label="Votar por Ruth Vásquez"></span></li>
+        <li><span class="num">3</span><label class="foto"><span>Foto</span><input type="file" accept="image/*"></label><span class="nombre">Naria Rosa Encarraman</span><span class="casilla" role="checkbox" aria-checked="false" tabindex="0" aria-label="Votar por Naria Rosa Encarraman"></span></li>
+        <li><span class="num">4</span><label class="foto"><span>Foto</span><input type="file" accept="image/*"></label><span class="nombre">Trini Rodríguez</span><span class="casilla" role="checkbox" aria-checked="false" tabindex="0" aria-label="Votar por Trini Rodríguez"></span></li>
+        <li><span class="num">5</span><label class="foto"><span>Foto</span><input type="file" accept="image/*"></label><span class="nombre">Ana Cristina Trinidad</span><span class="casilla" role="checkbox" aria-checked="false" tabindex="0" aria-label="Votar por Ana Cristina Trinidad"></span></li>
+      </ol>
+      <h3>Diaconisas designadas por el consejo <small>(no se votan)</small></h3>
+      <ol>
+        <li class="designado"><span class="num">1</span><label class="foto"><span>Foto</span><input type="file" accept="image/*"></label><span class="nombre">Joeliza López</span></li>
+        <li class="designado"><span class="num">2</span><label class="foto"><span>Foto</span><input type="file" accept="image/*"></label><span class="nombre">Johanna Núñez</span></li>
+        <li class="designado"><span class="num">3</span><label class="foto"><span>Foto</span><input type="file" accept="image/*"></label><span class="nombre">Rebeca Caraballo</span></li>
+      </ol>
+      <div class="contador">0 de 3 seleccionadas</div>
+    </section>
+  </div>
+
+  <footer>Voto secreto · Doble la boleta y deposítela en la urna · Boleta sin firma ni marcas de identificación</footer>
+</div>
+
+<script>
+  // Fotos: se leen localmente en el navegador, no se envían a ningún servidor.
+  document.querySelectorAll('.foto input').forEach(function (inp) {
+    inp.addEventListener('change', function () {
+      var f = inp.files && inp.files[0];
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function () {
+        var box = inp.parentElement, img = box.querySelector('img') || document.createElement('img');
+        img.src = r.result; img.alt = '';
+        box.querySelector('span').style.display = 'none';
+        box.insertBefore(img, inp); box.classList.add('tiene');
+      };
+      r.readAsDataURL(f);
+    });
+  });
+
+  // Casillas: máximo 3 por categoría.
+  document.querySelectorAll('section[data-max]').forEach(function (sec) {
+    var max = +sec.dataset.max, cont = sec.querySelector('.contador'), fem = /seleccionadas/.test(cont.textContent);
+    function n() { return sec.querySelectorAll('.casilla[aria-checked="true"]').length; }
+    function pintar() { var k = n(); cont.textContent = k + ' de ' + max + (fem ? ' seleccionadas' : ' seleccionados'); cont.classList.toggle('lleno', k === max); }
+    sec.querySelectorAll('.casilla').forEach(function (c) {
+      function alternar() {
+        var on = c.getAttribute('aria-checked') === 'true';
+        if (!on && n() >= max) { alert('Solo puede elegir ' + max + ' en esta categoría.'); return; }
+        c.setAttribute('aria-checked', String(!on)); pintar();
+      }
+      c.addEventListener('click', alternar);
+      c.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); alternar(); } });
+    });
+    sec.pintar = pintar;
+  });
+
+  document.getElementById('imprimir').addEventListener('click', function () { window.print(); });
+  document.getElementById('limpiar').addEventListener('click', function () {
+    document.querySelectorAll('.casilla').forEach(function (c) { c.setAttribute('aria-checked', 'false'); });
+    document.querySelectorAll('section[data-max]').forEach(function (s) { s.pintar(); });
+  });
+</script>
+</body>
+</html>
