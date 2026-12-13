@@ -127,6 +127,16 @@
 </div>
 
 <script>
+  // Fotos predeterminadas: fotos/<nombre-sin-tildes>.jpg junto a este archivo.
+  document.querySelectorAll('li').forEach(function (li) {
+    var n = li.querySelector('.nombre'), box = li.querySelector('.foto');
+    if (!n || !box) return;
+    var slug = n.textContent.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    var img = new Image(); img.alt = '';
+    img.onload = function () { box.querySelector('span').style.display = 'none'; box.insertBefore(img, box.querySelector('input')); box.classList.add('tiene'); };
+    img.src = 'fotos/' + slug + '.jpg';
+  });
+
   // Fotos: se leen localmente en el navegador, no se envían a ningún servidor.
   document.querySelectorAll('.foto input').forEach(function (inp) {
     inp.addEventListener('change', function () {
